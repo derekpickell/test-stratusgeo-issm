@@ -29,6 +29,7 @@ jobs:
         DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
         # No 'latest' tag: the hub is always pointed at a specific tag
         LATEST_TAG_OFF: true
+        REPO_DIR: /srv/repo
         # EDIT: <Docker Hub account or organization>/<repository>
         IMAGE_NAME: "dpickell/test-stratusgeo-issm"
 
