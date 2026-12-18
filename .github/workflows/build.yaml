@@ -30,7 +30,7 @@ jobs:
         # No 'latest' tag: the hub is always pointed at a specific tag
         LATEST_TAG_OFF: true
         # EDIT: <Docker Hub account or organization>/<repository>
-        IMAGE_NAME: "YOUR_DOCKERHUB_NAME/stratusgeo-issm"
+        IMAGE_NAME: "dpickell/test-stratusgeo-issm"
 
     - name: Show how much disk space is left
       run: df -h
