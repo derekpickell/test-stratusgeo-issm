@@ -23,7 +23,7 @@ jobs:
         NO_PUSH: "true"
         REPO_DIR: /srv/repo
         # EDIT: same name as in build.yaml
-        IMAGE_NAME: "YOUR_DOCKERHUB_NAME/stratusgeo-issm"
+        IMAGE_NAME: "dpickell/test-stratusgeo-issm"
 
     - name: Show how much disk space is left
       run: df -h
