@@ -10,7 +10,7 @@
 
 # The StratusGeo Python image live on the hub (find it with
 # `echo $JUPYTER_IMAGE_SPEC` in a StratusGeo terminal)
-FROM quay.io/cryointhecloud/cryo-hub-image:REPLACE_WITH_LIVE_TAG
+FROM quay.io/cryointhecloud/cryo-hub-image:8a95212bbf13
 
 # An ISSM commit SHA (preferred, for reproducible builds) or a branch name
 ARG ISSM_REF=main
