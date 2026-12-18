@@ -1,0 +1,36 @@
+name: Build and push container image
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    # Compiling PETSc and ISSM is long; 360 minutes is GitHub's maximum
+    timeout-minutes: 360
+    steps:
+    # The StratusGeo image is big: reclaim runner disk space first
+    - name: cleanup disk space
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache
+        df -h
+
+    - name: Checkout files in repo
+      uses: actions/checkout@main
+
+    # Builds the Dockerfile, runs image-tests/, and pushes only if they pass.
+    # No DOCKER_REGISTRY is set, so it pushes to Docker Hub.
+    - name: Build, test and push the image to Docker Hub
+      uses: jupyterhub/repo2docker-action@master
+      with:
+        DOCKER_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
+        # No 'latest' tag: the hub is always pointed at a specific tag
+        LATEST_TAG_OFF: true
+        # EDIT: <Docker Hub account or organization>/<repository>
+        IMAGE_NAME: "YOUR_DOCKERHUB_NAME/stratusgeo-issm"
+
+    - name: Show how much disk space is left
+      run: df -h

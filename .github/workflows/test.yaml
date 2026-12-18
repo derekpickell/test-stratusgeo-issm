@@ -1,0 +1,29 @@
+name: Test container image build
+
+on:
+  pull_request:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+    - name: cleanup disk space
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache
+        df -h
+
+    - name: checkout files in repo
+      uses: actions/checkout@main
+
+    # Builds the image and runs image-tests/, but never pushes
+    - name: Build and test the image
+      uses: jupyterhub/repo2docker-action@master
+      with:
+        NO_PUSH: "true"
+        REPO_DIR: /srv/repo
+        # EDIT: same name as in build.yaml
+        IMAGE_NAME: "YOUR_DOCKERHUB_NAME/stratusgeo-issm"
+
+    - name: Show how much disk space is left
+      run: df -h
